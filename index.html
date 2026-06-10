@@ -7,470 +7,142 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:wght@400;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink:    #1a1035;
-  --paper:  #fdf8f0;
-  --paper2: #fef3dc;
-  --red:    #c0392b;
-  --gold:   #b8860b;
-  --gold2:  #d4af37;
-  --teal:   #0d6e6e;
-  --bg:     #0e0a1a;
-  --bg2:    #160d2a;
-  --glass:  rgba(255,255,255,0.05);
-  --border: rgba(255,255,255,0.1);
-  --pink:   #e91e8c;
-  --muted:  rgba(255,255,255,0.45);
+  --ink:#1a1035;--paper:#fdf8f0;--red:#c0392b;--gold:#b8860b;--gold2:#d4af37;
+  --teal:#0d6e6e;--bg:#0e0a1a;--glass:rgba(255,255,255,0.05);
+  --border:rgba(255,255,255,0.1);--pink:#e91e8c;--muted:rgba(255,255,255,0.45);
 }
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Nunito', sans-serif;
-  background: var(--bg);
-  color: #fff;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-body::before {
-  content: '';
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse at 15% 20%, rgba(232,30,140,0.10) 0%, transparent 50%),
-    radial-gradient(ellipse at 85% 80%, rgba(13,110,110,0.10) 0%, transparent 50%);
-}
-
-/* ===== PAGE LAYOUT ===== */
-.page {
-  position: relative; z-index: 1;
-  max-width: 980px; margin: 0 auto;
-  padding: 0 16px 60px;
-}
-
-/* ===== HEADER ===== */
-header {
-  text-align: center;
-  padding: 44px 0 32px;
-}
-.header-stamp {
-  display: inline-block;
-  border: 2px solid rgba(232,30,140,0.4);
-  border-radius: 8px;
-  padding: 5px 16px;
-  font-family: 'Space Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 4px;
-  color: var(--pink);
-  margin-bottom: 18px;
-  text-transform: uppercase;
-}
-.header-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2rem, 8vw, 3.8rem);
-  font-weight: 900;
-  line-height: 1.05;
-  color: #fff;
-  margin-bottom: 10px;
-}
-.header-title em {
-  font-style: italic;
-  background: linear-gradient(90deg, var(--pink), var(--gold2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.header-sub {
-  font-size: 0.9rem; color: var(--muted); font-weight: 600;
-}
-
-/* ===== MAIN GRID ===== */
-.main-grid {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 20px;
-  align-items: start;
-  margin-top: 10px;
-}
-@media(max-width: 720px) {
-  .main-grid { grid-template-columns: 1fr; }
-}
-
-/* ===== CONTROL PANEL ===== */
-.control-panel {
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 26px 22px;
-  backdrop-filter: blur(16px);
-  position: sticky; top: 20px;
-}
-.panel-title {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.68rem; letter-spacing: 3px; color: var(--pink);
-  text-transform: uppercase; margin-bottom: 22px;
-  display: flex; align-items: center; gap: 10px;
-}
-.panel-title::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.08); }
-
-.field { margin-bottom: 18px; }
-.field label {
-  display: block;
-  font-size: 0.78rem; font-weight: 800; color: rgba(255,255,255,0.6);
-  letter-spacing: 0.5px; margin-bottom: 7px;
-  font-family: 'Space Mono', monospace;
-}
-.field input, .field select {
-  width: 100%; padding: 11px 14px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 12px;
-  color: #fff; font-family: 'Nunito', sans-serif;
-  font-weight: 700; font-size: 0.92rem;
-  outline: none; transition: border-color 0.25s;
-  -webkit-appearance: none;
-}
-.field input:focus, .field select:focus {
-  border-color: rgba(232,30,140,0.5);
-  background: rgba(232,30,140,0.06);
-}
-.field select option { background: #1a0830; color: #fff; }
-
-/* Tags */
-.tag-grid {
-  display: flex; flex-wrap: wrap; gap: 7px;
-}
-.tag-btn {
-  padding: 6px 13px; border-radius: 50px;
-  border: 1px solid rgba(255,255,255,0.14);
-  background: transparent; color: rgba(255,255,255,0.5);
-  font-family: 'Nunito', sans-serif; font-weight: 700;
-  font-size: 0.78rem; cursor: pointer;
-  transition: all 0.2s;
-}
-.tag-btn.active {
-  background: rgba(232,30,140,0.18);
-  border-color: rgba(232,30,140,0.5);
-  color: #fff;
-}
-.tag-btn:hover { border-color: rgba(232,30,140,0.35); color: #fff; }
-
-/* Generate button */
-.gen-btn {
-  width: 100%; padding: 15px;
-  border: none; border-radius: 14px;
-  background: linear-gradient(135deg, var(--pink), #7c3aed);
-  color: #fff; font-family: 'Playfair Display', serif;
-  font-size: 1.1rem; font-weight: 700; font-style: italic;
-  cursor: pointer; margin-top: 20px;
-  transition: all 0.3s;
-  box-shadow: 0 6px 30px rgba(232,30,140,0.4);
-  position: relative; overflow: hidden;
-}
-.gen-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,30,140,0.55); }
-.gen-btn:active { transform: scale(0.98); }
-.gen-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-.gen-btn .btn-shimmer {
-  position: absolute; inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-  transform: translateX(-100%);
-  animation: shimmer 1.8s ease-in-out infinite;
-}
-@keyframes shimmer { to { transform: translateX(100%); } }
-
-/* ===== LETTER OUTPUT ===== */
-.letter-wrap {
-  position: relative;
-}
-
-/* Empty state */
-.empty-state {
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: center; text-align: center;
-  min-height: 420px;
-  background: var(--glass);
-  border: 1px dashed rgba(255,255,255,0.1);
-  border-radius: 22px;
-  padding: 40px 24px;
-  color: var(--muted);
-}
-.empty-icon { font-size: 3.5rem; margin-bottom: 16px; opacity: 0.5; }
-.empty-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
-.empty-sub { font-size: 0.85rem; }
-
-/* Loading state */
-.loading-state {
-  display: none; flex-direction: column; align-items: center;
-  justify-content: center; text-align: center;
-  min-height: 420px;
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 40px 24px;
-}
-.loading-state.show { display: flex; }
-.empty-state.hidden, .letter-paper.hidden { display: none; }
-
-.loading-quill {
-  font-size: 3rem;
-  animation: quillWrite 1s ease-in-out infinite;
-  margin-bottom: 20px;
-}
-@keyframes quillWrite {
-  0%,100% { transform: rotate(-15deg) translateY(0); }
-  50%      { transform: rotate(5deg) translateY(-8px); }
-}
-.loading-dots {
-  display: flex; gap: 6px; margin-top: 14px;
-}
-.loading-dots span {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--pink);
-  animation: dotBounce 1.2s ease-in-out infinite;
-}
-.loading-dots span:nth-child(2) { animation-delay: 0.2s; background: var(--gold2); }
-.loading-dots span:nth-child(3) { animation-delay: 0.4s; background: #7c3aed; }
-@keyframes dotBounce { 0%,80%,100%{transform:scale(0.6);opacity:0.4} 40%{transform:scale(1.2);opacity:1} }
-.loading-msg { font-size: 0.88rem; color: var(--muted); font-weight: 700; margin-top: 12px; }
-
-/* ===== THE ACTUAL LETTER (paper) ===== */
-.letter-paper {
-  background: var(--paper);
-  border-radius: 4px;
-  box-shadow:
-    0 2px 0 rgba(0,0,0,0.08),
-    0 8px 32px rgba(0,0,0,0.35),
-    0 40px 80px rgba(0,0,0,0.25),
-    inset 0 0 60px rgba(180,140,60,0.06);
-  position: relative;
-  overflow: hidden;
-  animation: paperReveal 0.6s cubic-bezier(.34,1.56,.64,1);
-}
-@keyframes paperReveal {
-  from { transform: scale(0.92) translateY(20px); opacity: 0; }
-  to   { transform: scale(1) translateY(0); opacity: 1; }
-}
-
-/* Paper texture overlay */
-.letter-paper::before {
-  content: '';
-  position: absolute; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none; z-index: 0;
-}
-
-/* Red top band */
-.letter-topband {
-  height: 10px;
-  background: linear-gradient(90deg, var(--red), #922b21, var(--red));
-}
-
-/* Letterhead */
-.letter-head {
-  padding: 28px 36px 20px;
-  border-bottom: 2px solid #d4a843;
-  display: flex; justify-content: space-between; align-items: flex-start;
-  position: relative; z-index: 1;
-  gap: 14px; flex-wrap: wrap;
-}
-.lh-left {}
-.lh-org {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.15rem; font-weight: 900;
-  color: var(--ink); line-height: 1.2;
-  margin-bottom: 4px;
-}
-.lh-tagline {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.6rem; color: var(--teal);
-  letter-spacing: 2px; text-transform: uppercase;
-}
-.lh-right { text-align: right; }
-.lh-logo { font-size: 2.8rem; line-height: 1; }
-.lh-dept {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.58rem; color: #888;
-  letter-spacing: 1px; margin-top: 4px;
-}
-
-/* Gold decorative rule */
-.letter-rule {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold2), transparent);
-  margin: 0 36px;
-  position: relative; z-index: 1;
-}
-
-/* Letter body */
-.letter-body {
-  padding: 28px 36px 20px;
-  position: relative; z-index: 1;
-  font-family: 'Playfair Display', serif;
-  color: var(--ink);
-}
-
-.letter-meta {
-  display: flex; justify-content: space-between;
-  font-family: 'Space Mono', monospace;
-  font-size: 0.65rem; color: #777;
-  margin-bottom: 22px; flex-wrap: wrap; gap: 4px;
-}
-.letter-meta .ref {
-  color: var(--red); font-weight: 700;
-}
-
-.letter-salutation {
-  font-size: 1.1rem; font-weight: 700;
-  margin-bottom: 14px; color: var(--ink);
-}
-
-.letter-content {
-  font-size: 0.97rem; line-height: 1.85;
-  color: #2a1a0a; white-space: pre-wrap;
-}
-.letter-content p { margin-bottom: 14px; }
-
-.letter-sign {
-  margin-top: 28px;
-  border-top: 1px dashed #d4a843;
-  padding-top: 20px;
-  display: flex; justify-content: space-between; align-items: flex-end;
-  flex-wrap: wrap; gap: 14px;
-}
-.sign-left {}
-.sign-from {
-  font-family: 'Playfair Display', serif;
-  font-style: italic; font-size: 1.5rem;
-  color: var(--ink); line-height: 1.1;
-  margin-bottom: 4px;
-}
-.sign-title {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.6rem; color: #888; letter-spacing: 1px;
-}
-
-/* RUBBER STAMP */
-.stamp {
-  position: absolute;
-  right: 36px; bottom: 80px;
-  width: 110px; height: 110px;
-  display: flex; align-items: center; justify-content: center;
-  transform: rotate(-18deg);
-  opacity: 0;
-  animation: stampIn 0.4s 0.8s cubic-bezier(.34,1.56,.64,1) forwards;
-}
-@keyframes stampIn {
-  from { opacity: 0; transform: rotate(-18deg) scale(2.5); }
-  to   { opacity: 1; transform: rotate(-18deg) scale(1); }
-}
-.stamp-inner {
-  width: 100%; height: 100%;
-  border: 4px solid var(--red);
-  border-radius: 12px;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  color: var(--red);
-  mix-blend-mode: multiply;
-  opacity: 0.72;
-}
-.stamp-top {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.52rem; letter-spacing: 3px;
-  text-transform: uppercase;
-  border-bottom: 2px solid var(--red); padding-bottom: 4px; margin-bottom: 4px;
-  width: 80%; text-align: center;
-}
-.stamp-main { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 900; text-align: center; line-height: 1.1; }
-.stamp-stars { font-size: 0.6rem; letter-spacing: 4px; margin-top: 3px; }
-.stamp-bot {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.48rem; letter-spacing: 2px;
-  border-top: 2px solid var(--red); padding-top: 4px; margin-top: 4px;
-  width: 80%; text-align: center;
-}
-
-/* Hole punches */
-.hole {
-  position: absolute; left: 14px;
-  width: 14px; height: 14px; border-radius: 50%;
-  background: var(--bg);
-  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
-}
-.hole-t { top: 20px; }
-.hole-b { bottom: 20px; }
-
-/* ===== ACTION BAR ===== */
-.action-bar {
-  display: none; align-items: center; gap: 10px;
-  margin-top: 14px; flex-wrap: wrap;
-  justify-content: flex-end;
-}
-.action-bar.show { display: flex; }
-.act-btn {
-  padding: 9px 18px; border-radius: 10px;
-  font-family: 'Nunito', sans-serif; font-weight: 800;
-  font-size: 0.82rem; cursor: pointer;
-  transition: all 0.2s; border: none;
-}
-.act-copy {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
-  color: #fff;
-}
-.act-copy:hover { background: rgba(255,255,255,0.14); }
-.act-regen {
-  background: linear-gradient(135deg, var(--pink), #7c3aed);
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(232,30,140,0.35);
-}
-.act-regen:hover { transform: scale(1.04); }
-
-/* ===== FOOTER ===== */
-footer {
-  text-align: center; margin-top: 40px;
-  font-size: 0.78rem; color: rgba(255,255,255,0.2);
-  font-family: 'Space Mono', monospace;
-}
-footer span { color: rgba(232,30,140,0.5); }
-
-/* ===== TOAST ===== */
-.toast {
-  position: fixed; bottom: 24px; left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: #1a0830; color: #fff;
-  padding: 11px 22px; border-radius: 50px;
-  font-weight: 700; font-size: 0.85rem;
-  opacity: 0; transition: all 0.3s;
-  z-index: 999; pointer-events: none;
-  border: 1px solid rgba(255,255,255,0.1);
-  white-space: nowrap;
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:#fff;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 15% 20%,rgba(232,30,140,0.10) 0%,transparent 50%),
+             radial-gradient(ellipse at 85% 80%,rgba(13,110,110,0.10) 0%,transparent 50%);}
+.page{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 16px 60px;}
+header{text-align:center;padding:44px 0 32px;}
+.header-stamp{display:inline-block;border:2px solid rgba(232,30,140,0.4);border-radius:8px;
+  padding:5px 16px;font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:4px;
+  color:var(--pink);margin-bottom:18px;text-transform:uppercase;}
+.header-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,8vw,3.8rem);
+  font-weight:900;line-height:1.05;color:#fff;margin-bottom:10px;}
+.header-title em{font-style:italic;background:linear-gradient(90deg,var(--pink),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.header-sub{font-size:0.9rem;color:var(--muted);font-weight:600;}
+.main-grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start;margin-top:10px;}
+@media(max-width:720px){.main-grid{grid-template-columns:1fr;}}
+.control-panel{background:var(--glass);border:1px solid var(--border);border-radius:22px;
+  padding:26px 22px;backdrop-filter:blur(16px);position:sticky;top:20px;}
+.panel-title{font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:3px;color:var(--pink);
+  text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+.panel-title::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.08);}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:0.78rem;font-weight:800;color:rgba(255,255,255,0.6);
+  letter-spacing:0.5px;margin-bottom:7px;font-family:'Space Mono',monospace;}
+.field input,.field select{width:100%;padding:11px 14px;background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);border-radius:12px;color:#fff;
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:0.92rem;outline:none;
+  transition:border-color 0.25s;-webkit-appearance:none;}
+.field input:focus,.field select:focus{border-color:rgba(232,30,140,0.5);background:rgba(232,30,140,0.06);}
+.field select option{background:#1a0830;color:#fff;}
+.tag-grid{display:flex;flex-wrap:wrap;gap:7px;}
+.tag-btn{padding:6px 13px;border-radius:50px;border:1px solid rgba(255,255,255,0.14);
+  background:transparent;color:rgba(255,255,255,0.5);font-family:'Nunito',sans-serif;
+  font-weight:700;font-size:0.78rem;cursor:pointer;transition:all 0.2s;}
+.tag-btn.active{background:rgba(232,30,140,0.18);border-color:rgba(232,30,140,0.5);color:#fff;}
+.tag-btn:hover{border-color:rgba(232,30,140,0.35);color:#fff;}
+.gen-btn{width:100%;padding:15px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,var(--pink),#7c3aed);color:#fff;
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;font-style:italic;
+  cursor:pointer;margin-top:20px;transition:all 0.3s;box-shadow:0 6px 30px rgba(232,30,140,0.4);
+  position:relative;overflow:hidden;}
+.gen-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(232,30,140,0.55);}
+.gen-btn:active{transform:scale(0.98);}
+.btn-shimmer{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+  transform:translateX(-100%);animation:shimmer 1.8s ease-in-out infinite;}
+@keyframes shimmer{to{transform:translateX(100%);}}
+.letter-wrap{position:relative;}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;min-height:420px;background:var(--glass);
+  border:1px dashed rgba(255,255,255,0.1);border-radius:22px;padding:40px 24px;color:var(--muted);}
+.empty-icon{font-size:3.5rem;margin-bottom:16px;opacity:0.5;}
+.empty-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:rgba(255,255,255,0.3);margin-bottom:8px;}
+.empty-sub{font-size:0.85rem;}
+.empty-state.hidden{display:none;}
+.letter-paper{background:var(--paper);border-radius:4px;
+  box-shadow:0 2px 0 rgba(0,0,0,0.08),0 8px 32px rgba(0,0,0,0.35),0 40px 80px rgba(0,0,0,0.25),inset 0 0 60px rgba(180,140,60,0.06);
+  position:relative;overflow:hidden;display:none;}
+.letter-paper.show{display:block;animation:paperReveal 0.6s cubic-bezier(.34,1.56,.64,1);}
+@keyframes paperReveal{from{transform:scale(0.92) translateY(20px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+.letter-paper::before{content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;}
+.letter-topband{height:10px;background:linear-gradient(90deg,var(--red),#922b21,var(--red));}
+.letter-head{padding:28px 36px 20px;border-bottom:2px solid #d4a843;display:flex;
+  justify-content:space-between;align-items:flex-start;position:relative;z-index:1;gap:14px;flex-wrap:wrap;}
+.lh-org{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:900;color:var(--ink);line-height:1.2;margin-bottom:4px;}
+.lh-tagline{font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--teal);letter-spacing:2px;text-transform:uppercase;}
+.lh-right{text-align:right;}
+.lh-logo{font-size:2.8rem;line-height:1;}
+.lh-dept{font-family:'Space Mono',monospace;font-size:0.58rem;color:#888;letter-spacing:1px;margin-top:4px;}
+.letter-rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);margin:0 36px;position:relative;z-index:1;}
+.letter-body{padding:28px 36px 90px;position:relative;z-index:1;font-family:'Playfair Display',serif;color:var(--ink);}
+.letter-meta{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;
+  font-size:0.65rem;color:#777;margin-bottom:22px;flex-wrap:wrap;gap:4px;}
+.letter-meta .ref{color:var(--red);font-weight:700;}
+.letter-salutation{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--ink);}
+.letter-content{font-size:0.97rem;line-height:1.9;color:#2a1a0a;}
+.letter-content p{margin-bottom:14px;}
+.letter-sign{margin-top:28px;border-top:1px dashed #d4a843;padding-top:20px;
+  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;}
+.sign-from{font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;
+  color:var(--ink);line-height:1.1;margin-bottom:4px;}
+.sign-title{font-family:'Space Mono',monospace;font-size:0.6rem;color:#888;letter-spacing:1px;}
+.stamp{position:absolute;right:36px;bottom:80px;width:110px;height:110px;
+  display:flex;align-items:center;justify-content:center;transform:rotate(-18deg);
+  opacity:0;animation:stampIn 0.4s 0.8s cubic-bezier(.34,1.56,.64,1) forwards;}
+@keyframes stampIn{from{opacity:0;transform:rotate(-18deg) scale(2.5);}to{opacity:1;transform:rotate(-18deg) scale(1);}}
+.stamp-inner{width:100%;height:100%;border:4px solid var(--red);border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--red);mix-blend-mode:multiply;opacity:0.72;}
+.stamp-top{font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:3px;text-transform:uppercase;
+  border-bottom:2px solid var(--red);padding-bottom:4px;margin-bottom:4px;width:80%;text-align:center;}
+.stamp-main{font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;text-align:center;line-height:1.1;}
+.stamp-stars{font-size:0.6rem;letter-spacing:4px;margin-top:3px;}
+.stamp-bot{font-family:'Space Mono',monospace;font-size:0.48rem;letter-spacing:2px;
+  border-top:2px solid var(--red);padding-top:4px;margin-top:4px;width:80%;text-align:center;}
+.hole{position:absolute;left:14px;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);box-shadow:inset 0 1px 3px rgba(0,0,0,0.3);}
+.hole-t{top:20px;}.hole-b{bottom:20px;}
+.action-bar{display:none;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:flex-end;}
+.action-bar.show{display:flex;}
+.act-btn{padding:9px 18px;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:800;
+  font-size:0.82rem;cursor:pointer;transition:all 0.2s;border:none;}
+.act-copy{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;}
+.act-copy:hover{background:rgba(255,255,255,0.14);}
+.act-regen{background:linear-gradient(135deg,var(--pink),#7c3aed);color:#fff;box-shadow:0 4px 16px rgba(232,30,140,0.35);}
+.act-regen:hover{transform:scale(1.04);}
+footer{text-align:center;margin-top:40px;font-size:0.78rem;color:rgba(255,255,255,0.2);font-family:'Space Mono',monospace;}
+footer span{color:rgba(232,30,140,0.5);}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#1a0830;color:#fff;padding:11px 22px;border-radius:50px;
+  font-weight:700;font-size:0.85rem;opacity:0;transition:all 0.3s;z-index:999;
+  pointer-events:none;border:1px solid rgba(255,255,255,0.1);white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 </style>
 </head>
 <body>
-
 <div class="page">
-
-  <!-- HEADER -->
   <header>
     <div class="header-stamp">⚖️ Department of Verified Truths • Est. Since Drama Began</div>
     <h1 class="header-title">Official <em>Roast Letter</em><br>Generator</h1>
-    <p class="header-sub">100% AI-Generated · 100% Accurate · 0% Legally Binding 😂</p>
+    <p class="header-sub">100% Offline · Unlimited Combinations · 0% Legally Binding 😂</p>
   </header>
-
-  <!-- MAIN GRID -->
   <div class="main-grid">
-
-    <!-- CONTROLS -->
     <div class="control-panel">
       <div class="panel-title">Configure Letter</div>
-
       <div class="field">
         <label>RECIPIENT NAME</label>
-        <input type="text" id="nameInput" value="Pooja Rauniyar" placeholder="Enter name..." />
+        <input type="text" id="nameInput" value="Pooja Rauniyar" placeholder="Enter name..."/>
       </div>
-
       <div class="field">
         <label>YOUR RELATION TO THEM</label>
         <select id="relationInput">
@@ -478,306 +150,373 @@ footer span { color: rgba(232,30,140,0.5); }
           <option value="best friend">Best Friend 💕</option>
           <option value="colleague">Colleague 💼</option>
           <option value="classmate">Classmate 📚</option>
-          <option value="enemy who feels like a friend">Frenemy 😈</option>
+          <option value="frenemy">Frenemy 😈</option>
         </select>
       </div>
-
       <div class="field">
         <label>ROAST INTENSITY</label>
         <select id="intensityInput">
-          <option value="mild and teasing">Mild & Teasing 🌶</option>
-          <option value="medium roast" selected>Medium Roast 🔥</option>
-          <option value="spicy but loving">Spicy but Loving 😤</option>
-          <option value="absolutely savage but wholesome">Full Savage 💀</option>
+          <option value="mild">Mild & Teasing 🌶</option>
+          <option value="medium" selected>Medium Roast 🔥</option>
+          <option value="spicy">Spicy but Loving 😤</option>
+          <option value="savage">Full Savage 💀</option>
         </select>
       </div>
-
       <div class="field">
-        <label>HER KNOWN CRIMES (select all that apply)</label>
+        <label>HER KNOWN CRIMES</label>
         <div class="tag-grid" id="tagGrid">
-          <button class="tag-btn active" data-tag="professional gossip collector">🤭 Gossip</button>
-          <button class="tag-btn active" data-tag="full-time gundi">😤 Gundi</button>
-          <button class="tag-btn active" data-tag="certified panchayat organizer">🗣️ Panchayat</button>
-          <button class="tag-btn active" data-tag="nurse who uses medical knowledge for dramatic effect">💉 Nurse Drama</button>
-          <button class="tag-btn" data-tag="sends 37 texts before you reply to the first">📱 37 Texts</button>
-          <button class="tag-btn" data-tag="acts innocent after causing chaos">😇 Innocent Face</button>
-          <button class="tag-btn" data-tag="remembers every fight since 2018 in full HD">🧠 Never Forgets</button>
-          <button class="tag-btn" data-tag="threatens daily but never follows through">⚠️ Empty Threats</button>
+          <button class="tag-btn active" data-tag="gossip">🤭 Gossip</button>
+          <button class="tag-btn active" data-tag="gundi">😤 Gundi</button>
+          <button class="tag-btn active" data-tag="panchayat">🗣️ Panchayat</button>
+          <button class="tag-btn active" data-tag="nurse">💉 Nurse Drama</button>
+          <button class="tag-btn" data-tag="texts">📱 37 Texts</button>
+          <button class="tag-btn" data-tag="innocent">😇 Innocent Face</button>
+          <button class="tag-btn" data-tag="memory">🧠 Never Forgets</button>
+          <button class="tag-btn" data-tag="threats">⚠️ Empty Threats</button>
         </div>
       </div>
-
       <div class="field">
         <label>LETTER STYLE</label>
         <select id="styleInput">
-          <option value="formal government notice">🏛️ Formal Govt Notice</option>
-          <option value="legal court summons">⚖️ Legal Court Summons</option>
-          <option value="official HR warning letter">📋 HR Warning Letter</option>
-          <option value="heartfelt but sarcastic appreciation letter" selected>💌 Sarcastic Appreciation</option>
-          <option value="medical diagnosis report">🩺 Medical Diagnosis</option>
+          <option value="govt">🏛️ Formal Govt Notice</option>
+          <option value="court">⚖️ Legal Court Summons</option>
+          <option value="hr">📋 HR Warning Letter</option>
+          <option value="appreciation" selected>💌 Sarcastic Appreciation</option>
+          <option value="medical">🩺 Medical Diagnosis</option>
         </select>
       </div>
-
       <button class="gen-btn" id="genBtn" onclick="generateLetter()">
         <span class="btn-shimmer"></span>
         ✍️ Generate Roast Letter
       </button>
     </div>
 
-    <!-- OUTPUT -->
     <div class="letter-wrap">
-
-      <!-- Empty -->
       <div class="empty-state" id="emptyState">
         <div class="empty-icon">📜</div>
         <div class="empty-title">Your letter will appear here</div>
-        <div class="empty-sub">Fill in the details and hit generate.<br>Every letter is unique & AI-written. 😂</div>
+        <div class="empty-sub">Fill in the details and hit generate.<br>Every letter is unique — no internet needed! 😂</div>
       </div>
 
-      <!-- Loading -->
-      <div class="loading-state" id="loadingState">
-        <div class="loading-quill">✍️</div>
-        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:rgba(255,255,255,0.7);font-style:italic;">Drafting official proceedings…</div>
-        <div class="loading-dots"><span></span><span></span><span></span></div>
-        <div class="loading-msg" id="loadingMsg">Consulting the Drama Bureau records…</div>
-      </div>
-
-      <!-- The Letter -->
-      <div class="letter-paper hidden" id="letterPaper">
+      <div class="letter-paper" id="letterPaper">
         <div class="letter-topband"></div>
         <div class="hole hole-t"></div>
         <div class="hole hole-b"></div>
-
         <div class="letter-head">
           <div class="lh-left">
-            <div class="lh-org" id="lhOrg">Department of Verified Truths</div>
-            <div class="lh-tagline" id="lhTagline">Drama Bureau • Est. Since Chaos Began</div>
+            <div class="lh-org" id="lhOrg"></div>
+            <div class="lh-tagline" id="lhTagline"></div>
           </div>
           <div class="lh-right">
-            <div class="lh-logo">⚖️</div>
-            <div class="lh-dept" id="lhDept">REF: DRA/2024/ROAST</div>
+            <div class="lh-logo" id="lhLogo"></div>
+            <div class="lh-dept" id="lhDept"></div>
           </div>
         </div>
-
         <div class="letter-rule"></div>
-
         <div class="letter-body">
           <div class="letter-meta">
-            <span class="ref" id="letterRef">REF: DRA/2024/001</span>
+            <span class="ref" id="letterRef"></span>
             <span id="letterDate"></span>
           </div>
-          <div class="letter-salutation" id="letterSalutation">Dear Pooja Rauniyar,</div>
+          <div class="letter-salutation" id="letterSalutation"></div>
           <div class="letter-content" id="letterContent"></div>
-
           <div class="letter-sign">
-            <div class="sign-left">
-              <div class="sign-from" id="signFrom">The Drama Bureau</div>
-              <div class="sign-title" id="signTitle">CHIEF ROAST OFFICER • DEPT. OF VERIFIED TRUTHS</div>
+            <div>
+              <div class="sign-from" id="signFrom"></div>
+              <div class="sign-title" id="signTitle"></div>
             </div>
           </div>
         </div>
-
         <div class="stamp">
           <div class="stamp-inner">
             <div class="stamp-top">CERTIFIED</div>
-            <div class="stamp-main" id="stampText">OFFICIALLY<br>ROASTED</div>
+            <div class="stamp-main" id="stampText"></div>
             <div class="stamp-stars">✦ ✦ ✦</div>
-            <div class="stamp-bot">DRAMA BUREAU</div>
+            <div class="stamp-bot" id="stampBot"></div>
           </div>
         </div>
       </div>
 
-      <!-- Action Bar -->
       <div class="action-bar" id="actionBar">
         <button class="act-btn act-copy" onclick="copyLetter()">📋 Copy Letter</button>
         <button class="act-btn act-regen" onclick="generateLetter()">🔄 Regenerate</button>
       </div>
-
     </div>
   </div>
 
-  <footer>
-    <span>Official Roast Letter Generator™</span> · No real legal authority · All roasts are certified wholesome 😂
-  </footer>
+  <footer><span>Official Roast Letter Generator™</span> · No real legal authority · All roasts wholesome 😂</footer>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
-  // ── TAGS ──
-  document.querySelectorAll('.tag-btn').forEach(btn => {
-    btn.addEventListener('click', () => btn.classList.toggle('active'));
-  });
+// ── TAG TOGGLE ──
+document.querySelectorAll('.tag-btn').forEach(b => b.addEventListener('click', () => b.classList.toggle('active')));
 
-  // ── LOADING MESSAGES ──
-  const loadingMsgs = [
-    'Consulting the Drama Bureau records…',
-    'Cross-referencing gossip archives…',
-    'Verifying eyewitness panchayat accounts…',
-    'Typing in Comic Sans for authenticity…',
-    'Reviewing prior incidents on file…',
-    'Stamping with official red ink…',
-    'Calibrating roast intensity…',
-    'Confirming zero chill levels detected…',
-  ];
-  let msgIdx = 0, msgInterval;
+// ── PICK RANDOM FROM ARRAY ──
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const pickN = (arr, n) => [...arr].sort(() => Math.random()-0.5).slice(0, n);
 
-  function startLoadingMsgs() {
-    msgIdx = 0;
-    document.getElementById('loadingMsg').textContent = loadingMsgs[0];
-    msgInterval = setInterval(() => {
-      msgIdx = (msgIdx + 1) % loadingMsgs.length;
-      document.getElementById('loadingMsg').textContent = loadingMsgs[msgIdx];
-    }, 1400);
+// ── STYLE METADATA ──
+const STYLES = {
+  govt: {
+    org: 'Government of Drama Republic',
+    tagline: 'Ministry of Chaos · Office of Public Affairs',
+    logo: '🏛️', dept: 'File No: GOV/DRAMA/2024',
+    sign: ['The Honourable Secretary of Drama','Chief Drama Administrator','Joint Secretary, Chaos Division'],
+    signTitle: 'MINISTRY OF CHAOS · GOVT. OF DRAMA REPUBLIC',
+    stamp: 'GOVT\nAPPROVED', stampBot: 'DRAMA REPUBLIC',
+    opening: [
+      'This office has received multiple verified complaints and wishes to formally notify you of the following findings.',
+      'Pursuant to Section 47(b) of the Drama Governance Act, this notice is hereby issued with immediate effect.',
+      'Following a thorough inter-departmental investigation spanning several months, this office formally presents its findings.',
+      'It is hereby brought to your attention via this official communication that the following matters require your urgent acknowledgement.'
+    ]
+  },
+  court: {
+    org: 'Drama High Court',
+    tagline: 'In the matter of: Excessive Chaos · Case No. DRA/HC/2024',
+    logo: '⚖️', dept: 'Coram: The Hon\'ble Chief Justice of Drama',
+    sign: ['Registrar, Drama High Court','The Hon\'ble Bench','Court of Drama Republic'],
+    signTitle: 'HIGH COURT OF DRAMA REPUBLIC · REGISTRY',
+    stamp: 'COURT\nORDER', stampBot: 'HIGH COURT',
+    opening: [
+      'Whereas the above-named individual has been summoned before this Hon\'ble Court to answer charges of the highest dramatic magnitude,',
+      'Take notice that this court has carefully examined the evidence on record and is compelled to issue this order.',
+      'This court, having heard all witnesses and reviewed 47 exhibits including screenshots and voice note transcripts, hereby rules as follows:',
+      'Be it known to all concerned that this court has deliberated at length and finds the following facts duly established on record.'
+    ]
+  },
+  hr: {
+    org: 'Human Drama Resources — Drama Corp™',
+    tagline: 'Where chaos is officially documented since day one',
+    logo: '📋', dept: 'Employee File: GUNDI-RN-001 · CONFIDENTIAL',
+    sign: ['Head of Human Drama Resources','HR Manager, Drama Division','Chief People & Panchayat Officer'],
+    signTitle: 'HR DEPARTMENT · DRAMA CORP™ · CONFIDENTIAL',
+    stamp: 'OFFICIAL\nWARNING', stampBot: 'DRAMA CORP™',
+    opening: [
+      'This letter serves as an official written warning following a comprehensive HR investigation into repeated incidents of extreme drama.',
+      'Your attention is drawn to multiple violations of the company\'s Zero Chill Policy as documented in your personnel file.',
+      'Please be informed that HR has received no fewer than seven formal complaints this quarter alone, all of which have been thoroughly verified.',
+      'This communication follows three informal verbal warnings that clearly had no measurable effect whatsoever on your behaviour.'
+    ]
+  },
+  appreciation: {
+    org: 'Department of Verified Truths',
+    tagline: 'Celebrating Excellence in Drama & Related Arts',
+    logo: '💌', dept: 'Appreciation Division · REF: ROAST/2024',
+    sign: ['The Appreciation Committee','Chief Roast Officer','Director of Wholesome Chaos'],
+    signTitle: 'VERIFIED TRUTHS · DRAMA EXCELLENCE BOARD',
+    stamp: 'OFFICIALLY\nROASTED', stampBot: 'DRAMA BUREAU',
+    opening: [
+      'It is with great reluctance, but undeniable accuracy, that this department formally acknowledges your extraordinary contributions to chaos.',
+      'This letter has been drafted after careful deliberation to recognise your unique and thoroughly exhausting set of talents.',
+      'On behalf of all those who have survived interactions with you, this department presents its official findings with equal parts admiration and concern.',
+      'Please accept this letter as formal proof that your activities have not gone unnoticed — by anyone, anywhere, ever.'
+    ]
+  },
+  medical: {
+    org: 'Drama Medical Institute',
+    tagline: 'Diagnosing chaos since the patient\'s birth · Est. Always',
+    logo: '🩺', dept: 'Patient ID: GUNDI-RN-001 · CASE REPORT',
+    sign: ['Dr. Anonymous, MD (Drama)','Chief Drama Diagnostician','Senior Consultant, Chaos Medicine'],
+    signTitle: 'CHIEF DRAMA DIAGNOSTICIAN · DRAMA MEDICAL INSTITUTE',
+    stamp: 'CLINICALLY\nCHAOTIC', stampBot: 'DMI CERTIFIED',
+    opening: [
+      'Following an extensive clinical evaluation lasting several years, this institute presents its comprehensive diagnostic report.',
+      'The patient was referred to this facility after conventional medical science failed to explain the observed levels of daily drama.',
+      'This report documents findings from a multi-disciplinary team including specialists in Gossip Pathology and Advanced Panchayat Studies.',
+      'After thorough examination, our team has reached a unanimous diagnosis, the details of which are presented herewith for your information.'
+    ]
   }
-  function stopLoadingMsgs() { clearInterval(msgInterval); }
+};
 
-  // ── HELPERS ──
-  function getActiveTags() {
-    return Array.from(document.querySelectorAll('.tag-btn.active')).map(b => b.dataset.tag);
-  }
-  function getTodayStr() {
-    return new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' });
-  }
-  function getRandRef() {
-    const codes = ['DRA','GSP','PNC','GND','NRS'];
-    return codes[Math.floor(Math.random()*codes.length)] + '/' + new Date().getFullYear() + '/' + Math.floor(100+Math.random()*900);
-  }
+// ── CRIME LINES ──
+const CRIME_LINES = {
+  gossip: [
+    'Subject demonstrates a clinically remarkable ability to possess detailed intelligence on any individual within a 5-kilometre radius before said individual has disclosed any information.',
+    'Exhibits what our analysts describe as "pre-emptive gossip acquisition" — the rare talent of knowing things before they technically happen.',
+    'Independent verification confirms that the subject has, on multiple occasions, delivered breaking news to the relevant parties before the events in question were fully resolved.',
+    'Field reports indicate the subject has a 97.3% gossip accuracy rate, which frankly exceeds the performance of several major news networks.',
+    'Surveillance logs confirm that the subject collects classified interpersonal data using methods that remain, to this day, completely undetected.'
+  ],
+  gundi: [
+    'The subject has issued no fewer than 47 documented threats within the past calendar year, each delivered with unwavering confidence and zero follow-through.',
+    'Witnesses confirm that the subject maintains an active threat register that is updated daily but executed never.',
+    'Behavioural analysis reveals a consistent pattern: threat issued, menacing eye contact maintained, dramatic exit performed, incident quietly forgotten by next morning.',
+    'The subject\'s threat portfolio, while extensive and creatively worded, has a documented execution rate of precisely 0%, which investigators find simultaneously reassuring and suspicious.',
+    'Staff have been advised to treat issued threats as performance art rather than genuine risk assessments.'
+  ],
+  panchayat: [
+    'The subject has convened 23 unsolicited panchayat sessions this year, with an average runtime of 94 minutes, none of which were scheduled, and all of which were attended under mild social pressure.',
+    'Investigators note that every panchayat commences with "I just want to say one thing" and concludes approximately two hours later with a comprehensive verdict that was predetermined.',
+    'All sessions have concluded with the subject\'s original position upheld. No exception to this pattern has been observed.',
+    'The subject\'s panchayat record stands at 23 wins, 0 losses, and several ongoing appeals that will never be heard.',
+    'Witnesses confirm that resistance to participating in a panchayat only increases the duration and intensity of the session by measurable margins.'
+  ],
+  nurse: [
+    'The subject has demonstrated a troubling tendency to deploy medical terminology in non-clinical contexts, primarily to win arguments and issue dramatically credible warnings.',
+    'Multiple colleagues report that the subject uses clinical knowledge not merely for patient care, but as conversational leverage in disputes of a thoroughly non-medical nature.',
+    'While the subject\'s patient care ratings remain genuinely excellent, the same clinical precision applied to monitoring vital signs is also applied to monitoring group chat activity.',
+    'Supervisors note that the subject is an outstanding nurse by day and an outstanding source of ward intelligence by evening, with no detectable separation between these two modes.',
+    'The subject has successfully converted at least three routine medication rounds into intelligence-gathering operations, the results of which were distributed to undisclosed parties.'
+  ],
+  texts: [
+    'Communication logs show a documented instance of 37 messages transmitted within a 4-minute window in response to a single unanswered notification. The recipient was briefly asleep.',
+    'The subject\'s messaging pattern exhibits what analysts classify as "cascade texting" — wherein one unanswered message triggers an exponentially escalating follow-up sequence.',
+    'Digital forensics confirm that the subject has the ability to reach full emotional conclusion, issue a verdict, and begin the recovery process entirely within a one-sided text thread.',
+    'Phone batteries within a 2-metre radius of the subject experience statistically higher depletion rates during periods of unanswered messages.',
+    'Records indicate the subject has completed full trials — opening statement, evidence, verdict, and sentencing — via text message, without the participation of the accused.'
+  ],
+  innocent: [
+    'The subject has perfected a facial expression — designated "The Innocent Configuration" — which is deployed within 1.3 seconds of any potentially incriminating inquiry, with a success rate that has no recorded failure.',
+    'Witnesses consistently describe a standard post-incident sequence: chaos initiated, confusion performed, soft eye contact maintained, "Maine kya kiya?" delivered flawlessly.',
+    'Despite extensive investigation, not a single documented incident exists in which the subject was successfully implicated through their own admission. The expression alone has proven sufficient defence.',
+    'Forensic analysis of the subject\'s facial expressions has found no detectable tell between genuine innocence and its extraordinarily convincing simulation.',
+    'Three independent investigators have noted that the Innocent Face™ activates proportionally faster as the underlying situation becomes more complex.'
+  ],
+  memory: [
+    'The subject maintains a comprehensive internal archive of all past disagreements, accurately timestamped, complete with dialogue, emotional context, and witness accounts, dating back to 2017.',
+    'In a phenomenon that defies conventional neuroscience, the subject recalls every minor conflict in full HD clarity while displaying selective memory regarding tasks, promises, and obligations made in their own favour.',
+    'Multiple sources confirm the subject has cited incidents from as far back as 2018 with forensic precision during conversations in which the opposing party had long since forgotten the original matter.',
+    'The subject\'s memory functions on a dual system: everything inconvenient to others is retained permanently; everything inconvenient to the subject is classified as "that was so long ago."',
+    'The subject has demonstrated recall ability that has caused individuals to question whether they had the conversation at all, only to be presented with the date, time, location, and exact phrasing.'
+  ],
+  threats: [
+    'The subject issues on average 3.2 threats per day, all delivered in a tone of complete sincerity, and none subsequently enforced, creating a uniquely effective atmosphere of theoretical danger.',
+    'Investigators have classified the subject\'s threat style as "high volume, low yield" — effective for deterrence, non-existent in execution, yet somehow taken seriously by all who receive them.',
+    '"Main dekhti hoon tujhe" has been logged as the subject\'s most frequently issued statement and, simultaneously, the statement least likely to be followed through upon.',
+    'Threat analysis reveals that the subject\'s warnings, while detailed and creatively phrased, function primarily as dramatic punctuation rather than genuine commitments.',
+    'All parties who have received threats from the subject continue to coexist with the subject without incident, which is either a sign of mercy or further evidence of selective enforcement.'
+  ]
+};
 
-  const STYLE_META = {
-    'formal government notice':              { org:'Government of Drama Republic',   tagline:'Ministry of Chaos • Drama Bureau', dept:'Office of the Chief Drama Officer', logo:'🏛️', sign:'The Honourable Secretary', signTitle:'MINISTRY OF CHAOS, GOVT. OF DRAMA REPUBLIC', stamp:'GOVT.\nAPPROVED' },
-    'legal court summons':                   { org:'Drama High Court',                tagline:'In the matter of excessive chaos',  dept:'Case No. DRA/HC/2024', logo:'⚖️', sign:'Registrar of Drama Court', signTitle:'HIGH COURT OF DRAMA REPUBLIC', stamp:'COURT\nORDER' },
-    'official HR warning letter':            { org:'HR Department — Drama Corp™',     tagline:'Where chaos is officially documented', dept:'Employee File: GUNDI-001', logo:'📋', sign:'Head of Human Drama Resources', signTitle:'HR DEPT · DRAMA CORP™', stamp:'OFFICIAL\nWARNING' },
-    'heartfelt but sarcastic appreciation letter': { org:'Department of Verified Truths', tagline:'Celebrating Excellence in Drama', dept:'Appreciation Division', logo:'💌', sign:'The Appreciation Committee', signTitle:'VERIFIED TRUTHS · DRAMA EXCELLENCE BOARD', stamp:'OFFICIALLY\nROASTED' },
-    'medical diagnosis report':              { org:'Drama Medical Institute',          tagline:'Diagnosing chaos since birth', dept:'Patient ID: GUNDI-RN-001', logo:'🩺', sign:'Dr. Anonymous, MD (Drama)', signTitle:'CHIEF DRAMA DIAGNOSTICIAN · DMI', stamp:'CLINICALLY\nCHAOTIC' },
+// ── CLOSING LINES ──
+const CLOSINGS = {
+  govt: [
+    'This office trusts the matter will be noted and that you will continue operating at full drama capacity for the foreseeable future, as the economy of this department depends entirely upon it.',
+    'You are advised to acknowledge receipt of this notice and to carry on as you have always done, since frankly no intervention has ever worked anyway.',
+    'This office will continue monitoring the situation. Not that it is particularly difficult to monitor. You are, in most respects, quite visible.'
+  ],
+  court: [
+    'This court orders no corrective action, as no corrective action is considered feasible at this stage. You are free to continue. The court is exhausted.',
+    'The matter is hereby disposed of with a formal recognition that the evidence is overwhelming, the defendant is unrepentant, and the court has no real authority here anyway.',
+    'Judgment reserved in spirit, acknowledged in fact. This court is adjourned. The defendant may proceed.'
+  ],
+  hr: [
+    'HR expects no meaningful change as a result of this letter, but the exercise of writing it has been considered therapeutic by all parties involved.',
+    'You are required to acknowledge receipt of this warning by continuing to do exactly what you have always done, which we fully anticipate.',
+    'This letter will be placed on file alongside the previous three, where it will remain unread by you but deeply cathartic for the author.'
+  ],
+  appreciation: [
+    'This department formally acknowledges that despite everything documented above, you remain completely irreplaceable, which is the most confusing finding of this entire investigation.',
+    'We regret to confirm that no suitable replacement has been identified. You are, against all reasonable expectations, one of a kind.',
+    'This letter is issued with full affection, mild exhaustion, and a genuine recognition that life would be considerably less interesting without you. Slightly more peaceful, yes. But less interesting.'
+  ],
+  medical: [
+    'No treatment is recommended at this time, as all known interventions have been assessed and found to be ineffective. Patient is advised to continue as normal.',
+    'Prognosis: chronic. Management: futile. Outcome: entertaining. Patient is discharged with full documentation and our sincere respects.',
+    'The institute finds no medical basis for concern beyond the general wellbeing of those in regular contact with the patient, who are advised to rest adequately between interactions.'
+  ]
+};
+
+// ── REFS ──
+const REFS = ['DRA','GSP','PNC','GND','NRS','HCT','HRD','DMI'];
+
+function getRandRef(style) {
+  const prefix = {govt:'GOV',court:'HC',hr:'HR',appreciation:'DRA',medical:'DMI'}[style]||'DRA';
+  return prefix+'/'+new Date().getFullYear()+'/'+String(Math.floor(100+Math.random()*900));
+}
+
+function getTodayStr() {
+  return new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+}
+
+// ── MAIN GENERATE ──
+function generateLetter() {
+  const name      = (document.getElementById('nameInput').value.trim()) || 'Pooja Rauniyar';
+  const relation  = document.getElementById('relationInput').value;
+  const intensity = document.getElementById('intensityInput').value;
+  const style     = document.getElementById('styleInput').value;
+  const activeTags = Array.from(document.querySelectorAll('.tag-btn.active')).map(b => b.dataset.tag);
+
+  const S = STYLES[style];
+  const ref = getRandRef(style);
+
+  // Opening paragraph
+  const opening = pick(S.opening);
+
+  // Pick 2-3 crime paragraphs based on active tags
+  const tagPool = activeTags.length > 0 ? activeTags : ['gossip','gundi'];
+  const chosenTags = pickN(tagPool, Math.min(tagPool.length, intensity === 'savage' ? 4 : intensity === 'spicy' ? 3 : 2));
+  const crimeParagraphs = chosenTags.map(tag => CRIME_LINES[tag] ? pick(CRIME_LINES[tag]) : '').filter(Boolean);
+
+  // Intensity flavour sentence
+  const intensityLines = {
+    mild:   ['In conclusion, the above is presented with the utmost fondness and only a mild amount of exasperation.','These findings are submitted warmly and in the best possible spirit, as one '+relation+' to another.'],
+    medium: ['The above is presented as a matter of public record and with the full acknowledgement that you are, despite everything, quite beloved.','These findings are submitted officially and with great affection by someone who has willingly chosen to remain your '+relation+'.'],
+    spicy:  ['The above findings are irrefutable, extensively documented, and submitted with the knowledge that you will read this and immediately call for a panchayat about it.','The evidence presented herein is conclusive. Your '+relation+' has reviewed and stands fully behind each finding. Every. Single. One.'],
+    savage: ['The above is a conservative summary. The full unredacted report runs to 47 pages and has been classified to prevent widespread panic.','These are merely the highlights. The complete dossier required additional storage allocation and has been submitted to three separate departments for archiving.']
   };
+  const flavour = pick(intensityLines[intensity] || intensityLines.medium);
 
-  // ── GENERATE ──
-  async function generateLetter() {
-    const name      = document.getElementById('nameInput').value.trim() || 'Pooja Rauniyar';
-    const relation  = document.getElementById('relationInput').value;
-    const intensity = document.getElementById('intensityInput').value;
-    const style     = document.getElementById('styleInput').value;
-    const tags      = getActiveTags();
+  // Closing
+  const closing = pick(CLOSINGS[style]);
 
-    // UI
-    document.getElementById('emptyState').classList.add('hidden');
-    document.getElementById('letterPaper').classList.add('hidden');
-    document.getElementById('actionBar').classList.remove('show');
-    document.getElementById('loadingState').classList.add('show');
-    document.getElementById('genBtn').disabled = true;
-    startLoadingMsgs();
+  // Build paragraphs
+  const allParas = [opening, ...crimeParagraphs, flavour, closing];
 
-    const prompt = `You are the Chief Roast Officer at the "Department of Verified Truths, Drama Bureau". Write a funny, roast-style ${style} addressed to ${name}.
+  // Populate
+  document.getElementById('lhOrg').textContent     = S.org;
+  document.getElementById('lhTagline').textContent = S.tagline;
+  document.getElementById('lhLogo').textContent    = S.logo;
+  document.getElementById('lhDept').textContent    = S.dept;
+  document.getElementById('letterRef').textContent = 'REF: '+ref;
+  document.getElementById('letterDate').textContent= 'Date: '+getTodayStr();
+  document.getElementById('letterSalutation').textContent = 'Dear '+name+',';
+  document.getElementById('letterContent').innerHTML = allParas.map(p=>'<p>'+p+'</p>').join('');
+  document.getElementById('signFrom').textContent  = pick(S.sign);
+  document.getElementById('signTitle').textContent = S.signTitle;
 
-Context:
-- The letter writer knows ${name} as their ${relation}
-- Roast intensity: ${intensity}
-- Known traits/crimes of ${name}: ${tags.length > 0 ? tags.join(', ') : 'general drama and chaos'}
+  const stampLines = S.stamp.split('\n');
+  document.getElementById('stampText').innerHTML = stampLines.join('<br>');
+  document.getElementById('stampBot').textContent = S.stampBot;
 
-Rules:
-1. Write ONLY the letter body text (no salutation, no sign-off — those are handled separately)
-2. Use 3-4 short paragraphs
-3. Keep it funny, roast-style, but affectionate and wholesome — not mean or hurtful
-4. Reference the specific traits mentioned above as much as possible
-5. Use formal/official language that hilariously contrasts with the silly content
-6. Include at least one fake "official finding" or "documented incident"
-7. End with a funny formal conclusion appropriate to the letter style
-8. Do NOT include "Dear ...", salutation, or signature — just the body paragraphs
-9. Total length: 150-220 words
-10. No markdown, no bullet points — just plain paragraph text`;
+  // Re-trigger stamp animation
+  const stamp = document.querySelector('.stamp');
+  stamp.style.animation = 'none';
+  void stamp.offsetWidth;
+  stamp.style.opacity = '0';
+  stamp.style.animation = 'stampIn 0.4s 0.8s cubic-bezier(.34,1.56,.64,1) forwards';
 
-    try {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 1000,
-          messages: [{ role: 'user', content: prompt }]
-        })
-      });
+  // Show paper
+  document.getElementById('emptyState').classList.add('hidden');
+  const paper = document.getElementById('letterPaper');
+  paper.classList.remove('show');
+  void paper.offsetWidth;
+  paper.classList.add('show');
+  document.getElementById('actionBar').classList.add('show');
+}
 
-      const data = await res.json();
-      const text = data?.content?.[0]?.text?.trim() || '';
+// ── COPY ──
+function copyLetter() {
+  const org   = document.getElementById('lhOrg').textContent;
+  const ref   = document.getElementById('letterRef').textContent;
+  const date  = document.getElementById('letterDate').textContent;
+  const salut = document.getElementById('letterSalutation').textContent;
+  const body  = document.getElementById('letterContent').innerText;
+  const sign  = document.getElementById('signFrom').textContent;
+  const stitle= document.getElementById('signTitle').textContent;
+  const full  = org+'\n'+ref+' | '+date+'\n\n'+salut+'\n\n'+body+'\n\nYours officially,\n'+sign+'\n'+stitle;
+  navigator.clipboard.writeText(full)
+    .then(()=>showToast('📋 Letter copied!'))
+    .catch(()=>showToast('❌ Copy failed'));
+}
 
-      if (!text) throw new Error('empty response');
-
-      stopLoadingMsgs();
-      document.getElementById('loadingState').classList.remove('show');
-
-      // Populate letter
-      const meta = STYLE_META[style] || STYLE_META['heartfelt but sarcastic appreciation letter'];
-      const ref  = getRandRef();
-
-      document.getElementById('lhOrg').textContent      = meta.org;
-      document.getElementById('lhTagline').textContent  = meta.tagline;
-      document.getElementById('lhDept').textContent     = meta.dept;
-      document.querySelector('.lh-logo').textContent    = meta.logo;
-      document.getElementById('letterRef').textContent  = 'REF: ' + ref;
-      document.getElementById('letterDate').textContent = 'Date: ' + getTodayStr();
-      document.getElementById('letterSalutation').textContent = 'Dear ' + name + ',';
-      document.getElementById('signFrom').textContent   = meta.sign;
-      document.getElementById('signTitle').textContent  = meta.signTitle;
-
-      // Format paragraphs
-      const paras = text.split(/\n+/).filter(p => p.trim());
-      document.getElementById('letterContent').innerHTML =
-        paras.map(p => `<p>${p.trim()}</p>`).join('');
-
-      // Stamp text
-      const stampLines = meta.stamp.split('\n');
-      document.getElementById('stampText').innerHTML = stampLines.join('<br>');
-
-      // Animate stamp in fresh each time
-      const stamp = document.querySelector('.stamp');
-      stamp.style.animation = 'none';
-      void stamp.offsetWidth;
-      stamp.style.animation = 'stampIn 0.4s 0.8s cubic-bezier(.34,1.56,.64,1) forwards';
-      stamp.style.opacity = '0';
-
-      // Show
-      const paper = document.getElementById('letterPaper');
-      paper.classList.remove('hidden');
-      paper.style.animation = 'none';
-      void paper.offsetWidth;
-      paper.style.animation = 'paperReveal 0.6s cubic-bezier(.34,1.56,.64,1)';
-
-      document.getElementById('actionBar').classList.add('show');
-
-    } catch(e) {
-      stopLoadingMsgs();
-      document.getElementById('loadingState').classList.remove('show');
-      document.getElementById('emptyState').classList.remove('hidden');
-      showToast('⚠️ Something went wrong. Try again!');
-    }
-
-    document.getElementById('genBtn').disabled = false;
-  }
-
-  // ── COPY ──
-  function copyLetter() {
-    const name     = document.getElementById('nameInput').value.trim() || 'Pooja Rauniyar';
-    const salut    = document.getElementById('letterSalutation').textContent;
-    const body     = document.getElementById('letterContent').innerText;
-    const sign     = document.getElementById('signFrom').textContent;
-    const signT    = document.getElementById('signTitle').textContent;
-    const ref      = document.getElementById('letterRef').textContent;
-    const date     = document.getElementById('letterDate').textContent;
-    const org      = document.getElementById('lhOrg').textContent;
-
-    const full = `${org}\n${ref} | ${date}\n\n${salut}\n\n${body}\n\nYours officially,\n${sign}\n${signT}`;
-
-    navigator.clipboard.writeText(full).then(() => {
-      showToast('📋 Letter copied to clipboard!');
-    }).catch(() => showToast('❌ Could not copy'));
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2500);
-  }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
 </script>
 </body>
 </html>
