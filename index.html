@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Roast Letter Generator 😂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:wght@400;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1035;
+  --paper:  #fdf8f0;
+  --paper2: #fef3dc;
+  --red:    #c0392b;
+  --gold:   #b8860b;
+  --gold2:  #d4af37;
+  --teal:   #0d6e6e;
+  --bg:     #0e0a1a;
+  --bg2:    #160d2a;
+  --glass:  rgba(255,255,255,0.05);
+  --border: rgba(255,255,255,0.1);
+  --pink:   #e91e8c;
+  --muted:  rgba(255,255,255,0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(232,30,140,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 80%, rgba(13,110,110,0.10) 0%, transparent 50%);
+}
+
+/* ===== PAGE LAYOUT ===== */
+.page {
+  position: relative; z-index: 1;
+  max-width: 980px; margin: 0 auto;
+  padding: 0 16px 60px;
+}
+
+/* ===== HEADER ===== */
+header {
+  text-align: center;
+  padding: 44px 0 32px;
+}
+.header-stamp {
+  display: inline-block;
+  border: 2px solid rgba(232,30,140,0.4);
+  border-radius: 8px;
+  padding: 5px 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  color: var(--pink);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 8vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.header-title em {
+  font-style: italic;
+  background: linear-gradient(90deg, var(--pink), var(--gold2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header-sub {
+  font-size: 0.9rem; color: var(--muted); font-weight: 600;
+}
+
+/* ===== MAIN GRID ===== */
+.main-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-top: 10px;
+}
+@media(max-width: 720px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== CONTROL PANEL ===== */
+.control-panel {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 26px 22px;
+  backdrop-filter: blur(16px);
+  position: sticky; top: 20px;
+}
+.panel-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 3px; color: var(--pink);
+  text-transform: uppercase; margin-bottom: 22px;
+  display: flex; align-items: center; gap: 10px;
+}
+.panel-title::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.08); }
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 0.78rem; font-weight: 800; color: rgba(255,255,255,0.6);
+  letter-spacing: 0.5px; margin-bottom: 7px;
+  font-family: 'Space Mono', monospace;
+}
+.field input, .field select {
+  width: 100%; padding: 11px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  color: #fff; font-family: 'Nunito', sans-serif;
+  font-weight: 700; font-size: 0.92rem;
+  outline: none; transition: border-color 0.25s;
+  -webkit-appearance: none;
+}
+.field input:focus, .field select:focus {
+  border-color: rgba(232,30,140,0.5);
+  background: rgba(232,30,140,0.06);
+}
+.field select option { background: #1a0830; color: #fff; }
+
+/* Tags */
+.tag-grid {
+  display: flex; flex-wrap: wrap; gap: 7px;
+}
+.tag-btn {
+  padding: 6px 13px; border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: transparent; color: rgba(255,255,255,0.5);
+  font-family: 'Nunito', sans-serif; font-weight: 700;
+  font-size: 0.78rem; cursor: pointer;
+  transition: all 0.2s;
+}
+.tag-btn.active {
+  background: rgba(232,30,140,0.18);
+  border-color: rgba(232,30,140,0.5);
+  color: #fff;
+}
+.tag-btn:hover { border-color: rgba(232,30,140,0.35); color: #fff; }
+
+/* Generate button */
+.gen-btn {
+  width: 100%; padding: 15px;
+  border: none; border-radius: 14px;
+  background: linear-gradient(135deg, var(--pink), #7c3aed);
+  color: #fff; font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700; font-style: italic;
+  cursor: pointer; margin-top: 20px;
+  transition: all 0.3s;
+  box-shadow: 0 6px 30px rgba(232,30,140,0.4);
+  position: relative; overflow: hidden;
+}
+.gen-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,30,140,0.55); }
+.gen-btn:active { transform: scale(0.98); }
+.gen-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.gen-btn .btn-shimmer {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+/* ===== LETTER OUTPUT ===== */
+.letter-wrap {
+  position: relative;
+}
+
+/* Empty state */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center;
+  min-height: 420px;
+  background: var(--glass);
+  border: 1px dashed rgba(255,255,255,0.1);
+  border-radius: 22px;
+  padding: 40px 24px;
+  color: var(--muted);
+}
+.empty-icon { font-size: 3.5rem; margin-bottom: 16px; opacity: 0.5; }
+.empty-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
+.empty-sub { font-size: 0.85rem; }
+
+/* Loading state */
+.loading-state {
+  display: none; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center;
+  min-height: 420px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 40px 24px;
+}
+.loading-state.show { display: flex; }
+.empty-state.hidden, .letter-paper.hidden { display: none; }
+
+.loading-quill {
+  font-size: 3rem;
+  animation: quillWrite 1s ease-in-out infinite;
+  margin-bottom: 20px;
+}
+@keyframes quillWrite {
+  0%,100% { transform: rotate(-15deg) translateY(0); }
+  50%      { transform: rotate(5deg) translateY(-8px); }
+}
+.loading-dots {
+  display: flex; gap: 6px; margin-top: 14px;
+}
+.loading-dots span {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--pink);
+  animation: dotBounce 1.2s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; background: var(--gold2); }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; background: #7c3aed; }
+@keyframes dotBounce { 0%,80%,100%{transform:scale(0.6);opacity:0.4} 40%{transform:scale(1.2);opacity:1} }
+.loading-msg { font-size: 0.88rem; color: var(--muted); font-weight: 700; margin-top: 12px; }
+
+/* ===== THE ACTUAL LETTER (paper) ===== */
+.letter-paper {
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow:
+    0 2px 0 rgba(0,0,0,0.08),
+    0 8px 32px rgba(0,0,0,0.35),
+    0 40px 80px rgba(0,0,0,0.25),
+    inset 0 0 60px rgba(180,140,60,0.06);
+  position: relative;
+  overflow: hidden;
+  animation: paperReveal 0.6s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes paperReveal {
+  from { transform: scale(0.92) translateY(20px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Paper texture overlay */
+.letter-paper::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0;
+}
+
+/* Red top band */
+.letter-topband {
+  height: 10px;
+  background: linear-gradient(90deg, var(--red), #922b21, var(--red));
+}
+
+/* Letterhead */
+.letter-head {
+  padding: 28px 36px 20px;
+  border-bottom: 2px solid #d4a843;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  position: relative; z-index: 1;
+  gap: 14px; flex-wrap: wrap;
+}
+.lh-left {}
+.lh-org {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 900;
+  color: var(--ink); line-height: 1.2;
+  margin-bottom: 4px;
+}
+.lh-tagline {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem; color: var(--teal);
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.lh-right { text-align: right; }
+.lh-logo { font-size: 2.8rem; line-height: 1; }
+.lh-dept {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem; color: #888;
+  letter-spacing: 1px; margin-top: 4px;
+}
+
+/* Gold decorative rule */
+.letter-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+  margin: 0 36px;
+  position: relative; z-index: 1;
+}
+
+/* Letter body */
+.letter-body {
+  padding: 28px 36px 20px;
+  position: relative; z-index: 1;
+  font-family: 'Playfair Display', serif;
+  color: var(--ink);
+}
+
+.letter-meta {
+  display: flex; justify-content: space-between;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem; color: #777;
+  margin-bottom: 22px; flex-wrap: wrap; gap: 4px;
+}
+.letter-meta .ref {
+  color: var(--red); font-weight: 700;
+}
+
+.letter-salutation {
+  font-size: 1.1rem; font-weight: 700;
+  margin-bottom: 14px; color: var(--ink);
+}
+
+.letter-content {
+  font-size: 0.97rem; line-height: 1.85;
+  color: #2a1a0a; white-space: pre-wrap;
+}
+.letter-content p { margin-bottom: 14px; }
+
+.letter-sign {
+  margin-top: 28px;
+  border-top: 1px dashed #d4a843;
+  padding-top: 20px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  flex-wrap: wrap; gap: 14px;
+}
+.sign-left {}
+.sign-from {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 1.5rem;
+  color: var(--ink); line-height: 1.1;
+  margin-bottom: 4px;
+}
+.sign-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem; color: #888; letter-spacing: 1px;
+}
+
+/* RUBBER STAMP */
+.stamp {
+  position: absolute;
+  right: 36px; bottom: 80px;
+  width: 110px; height: 110px;
+  display: flex; align-items: center; justify-content: center;
+  transform: rotate(-18deg);
+  opacity: 0;
+  animation: stampIn 0.4s 0.8s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes stampIn {
+  from { opacity: 0; transform: rotate(-18deg) scale(2.5); }
+  to   { opacity: 1; transform: rotate(-18deg) scale(1); }
+}
+.stamp-inner {
+  width: 100%; height: 100%;
+  border: 4px solid var(--red);
+  border-radius: 12px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: var(--red);
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+}
+.stamp-top {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.52rem; letter-spacing: 3px;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--red); padding-bottom: 4px; margin-bottom: 4px;
+  width: 80%; text-align: center;
+}
+.stamp-main { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 900; text-align: center; line-height: 1.1; }
+.stamp-stars { font-size: 0.6rem; letter-spacing: 4px; margin-top: 3px; }
+.stamp-bot {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.48rem; letter-spacing: 2px;
+  border-top: 2px solid var(--red); padding-top: 4px; margin-top: 4px;
+  width: 80%; text-align: center;
+}
+
+/* Hole punches */
+.hole {
+  position: absolute; left: 14px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+.hole-t { top: 20px; }
+.hole-b { bottom: 20px; }
+
+/* ===== ACTION BAR ===== */
+.action-bar {
+  display: none; align-items: center; gap: 10px;
+  margin-top: 14px; flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.action-bar.show { display: flex; }
+.act-btn {
+  padding: 9px 18px; border-radius: 10px;
+  font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: 0.82rem; cursor: pointer;
+  transition: all 0.2s; border: none;
+}
+.act-copy {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+}
+.act-copy:hover { background: rgba(255,255,255,0.14); }
+.act-regen {
+  background: linear-gradient(135deg, var(--pink), #7c3aed);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(232,30,140,0.35);
+}
+.act-regen:hover { transform: scale(1.04); }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center; margin-top: 40px;
+  font-size: 0.78rem; color: rgba(255,255,255,0.2);
+  font-family: 'Space Mono', monospace;
+}
+footer span { color: rgba(232,30,140,0.5); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1a0830; color: #fff;
+  padding: 11px 22px; border-radius: 50px;
+  font-weight: 700; font-size: 0.85rem;
+  opacity: 0; transition: all 0.3s;
+  z-index: 999; pointer-events: none;
+  border: 1px solid rgba(255,255,255,0.1);
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-stamp">⚖️ Department of Verified Truths • Est. Since Drama Began</div>
+    <h1 class="header-title">Official <em>Roast Letter</em><br>Generator</h1>
+    <p class="header-sub">100% AI-Generated · 100% Accurate · 0% Legally Binding 😂</p>
+  </header>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- CONTROLS -->
+    <div class="control-panel">
+      <div class="panel-title">Configure Letter</div>
+
+      <div class="field">
+        <label>RECIPIENT NAME</label>
+        <input type="text" id="nameInput" value="Pooja Rauniyar" placeholder="Enter name..." />
+      </div>
+
+      <div class="field">
+        <label>YOUR RELATION TO THEM</label>
+        <select id="relationInput">
+          <option value="friend">Friend 👫</option>
+          <option value="best friend">Best Friend 💕</option>
+          <option value="colleague">Colleague 💼</option>
+          <option value="classmate">Classmate 📚</option>
+          <option value="enemy who feels like a friend">Frenemy 😈</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>ROAST INTENSITY</label>
+        <select id="intensityInput">
+          <option value="mild and teasing">Mild & Teasing 🌶</option>
+          <option value="medium roast" selected>Medium Roast 🔥</option>
+          <option value="spicy but loving">Spicy but Loving 😤</option>
+          <option value="absolutely savage but wholesome">Full Savage 💀</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>HER KNOWN CRIMES (select all that apply)</label>
+        <div class="tag-grid" id="tagGrid">
+          <button class="tag-btn active" data-tag="professional gossip collector">🤭 Gossip</button>
+          <button class="tag-btn active" data-tag="full-time gundi">😤 Gundi</button>
+          <button class="tag-btn active" data-tag="certified panchayat organizer">🗣️ Panchayat</button>
+          <button class="tag-btn active" data-tag="nurse who uses medical knowledge for dramatic effect">💉 Nurse Drama</button>
+          <button class="tag-btn" data-tag="sends 37 texts before you reply to the first">📱 37 Texts</button>
+          <button class="tag-btn" data-tag="acts innocent after causing chaos">😇 Innocent Face</button>
+          <button class="tag-btn" data-tag="remembers every fight since 2018 in full HD">🧠 Never Forgets</button>
+          <button class="tag-btn" data-tag="threatens daily but never follows through">⚠️ Empty Threats</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>LETTER STYLE</label>
+        <select id="styleInput">
+          <option value="formal government notice">🏛️ Formal Govt Notice</option>
+          <option value="legal court summons">⚖️ Legal Court Summons</option>
+          <option value="official HR warning letter">📋 HR Warning Letter</option>
+          <option value="heartfelt but sarcastic appreciation letter" selected>💌 Sarcastic Appreciation</option>
+          <option value="medical diagnosis report">🩺 Medical Diagnosis</option>
+        </select>
+      </div>
+
+      <button class="gen-btn" id="genBtn" onclick="generateLetter()">
+        <span class="btn-shimmer"></span>
+        ✍️ Generate Roast Letter
+      </button>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="letter-wrap">
+
+      <!-- Empty -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📜</div>
+        <div class="empty-title">Your letter will appear here</div>
+        <div class="empty-sub">Fill in the details and hit generate.<br>Every letter is unique & AI-written. 😂</div>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading-state" id="loadingState">
+        <div class="loading-quill">✍️</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:rgba(255,255,255,0.7);font-style:italic;">Drafting official proceedings…</div>
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+        <div class="loading-msg" id="loadingMsg">Consulting the Drama Bureau records…</div>
+      </div>
+
+      <!-- The Letter -->
+      <div class="letter-paper hidden" id="letterPaper">
+        <div class="letter-topband"></div>
+        <div class="hole hole-t"></div>
+        <div class="hole hole-b"></div>
+
+        <div class="letter-head">
+          <div class="lh-left">
+            <div class="lh-org" id="lhOrg">Department of Verified Truths</div>
+            <div class="lh-tagline" id="lhTagline">Drama Bureau • Est. Since Chaos Began</div>
+          </div>
+          <div class="lh-right">
+            <div class="lh-logo">⚖️</div>
+            <div class="lh-dept" id="lhDept">REF: DRA/2024/ROAST</div>
+          </div>
+        </div>
+
+        <div class="letter-rule"></div>
+
+        <div class="letter-body">
+          <div class="letter-meta">
+            <span class="ref" id="letterRef">REF: DRA/2024/001</span>
+            <span id="letterDate"></span>
+          </div>
+          <div class="letter-salutation" id="letterSalutation">Dear Pooja Rauniyar,</div>
+          <div class="letter-content" id="letterContent"></div>
+
+          <div class="letter-sign">
+            <div class="sign-left">
+              <div class="sign-from" id="signFrom">The Drama Bureau</div>
+              <div class="sign-title" id="signTitle">CHIEF ROAST OFFICER • DEPT. OF VERIFIED TRUTHS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stamp">
+          <div class="stamp-inner">
+            <div class="stamp-top">CERTIFIED</div>
+            <div class="stamp-main" id="stampText">OFFICIALLY<br>ROASTED</div>
+            <div class="stamp-stars">✦ ✦ ✦</div>
+            <div class="stamp-bot">DRAMA BUREAU</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Bar -->
+      <div class="action-bar" id="actionBar">
+        <button class="act-btn act-copy" onclick="copyLetter()">📋 Copy Letter</button>
+        <button class="act-btn act-regen" onclick="generateLetter()">🔄 Regenerate</button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <span>Official Roast Letter Generator™</span> · No real legal authority · All roasts are certified wholesome 😂
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── TAGS ──
+  document.querySelectorAll('.tag-btn').forEach(btn => {
+    btn.addEventListener('click', () => btn.classList.toggle('active'));
+  });
+
+  // ── LOADING MESSAGES ──
+  const loadingMsgs = [
+    'Consulting the Drama Bureau records…',
+    'Cross-referencing gossip archives…',
+    'Verifying eyewitness panchayat accounts…',
+    'Typing in Comic Sans for authenticity…',
+    'Reviewing prior incidents on file…',
+    'Stamping with official red ink…',
+    'Calibrating roast intensity…',
+    'Confirming zero chill levels detected…',
+  ];
+  let msgIdx = 0, msgInterval;
+
+  function startLoadingMsgs() {
+    msgIdx = 0;
+    document.getElementById('loadingMsg').textContent = loadingMsgs[0];
+    msgInterval = setInterval(() => {
+      msgIdx = (msgIdx + 1) % loadingMsgs.length;
+      document.getElementById('loadingMsg').textContent = loadingMsgs[msgIdx];
+    }, 1400);
+  }
+  function stopLoadingMsgs() { clearInterval(msgInterval); }
+
+  // ── HELPERS ──
+  function getActiveTags() {
+    return Array.from(document.querySelectorAll('.tag-btn.active')).map(b => b.dataset.tag);
+  }
+  function getTodayStr() {
+    return new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' });
+  }
+  function getRandRef() {
+    const codes = ['DRA','GSP','PNC','GND','NRS'];
+    return codes[Math.floor(Math.random()*codes.length)] + '/' + new Date().getFullYear() + '/' + Math.floor(100+Math.random()*900);
+  }
+
+  const STYLE_META = {
+    'formal government notice':              { org:'Government of Drama Republic',   tagline:'Ministry of Chaos • Drama Bureau', dept:'Office of the Chief Drama Officer', logo:'🏛️', sign:'The Honourable Secretary', signTitle:'MINISTRY OF CHAOS, GOVT. OF DRAMA REPUBLIC', stamp:'GOVT.\nAPPROVED' },
+    'legal court summons':                   { org:'Drama High Court',                tagline:'In the matter of excessive chaos',  dept:'Case No. DRA/HC/2024', logo:'⚖️', sign:'Registrar of Drama Court', signTitle:'HIGH COURT OF DRAMA REPUBLIC', stamp:'COURT\nORDER' },
+    'official HR warning letter':            { org:'HR Department — Drama Corp™',     tagline:'Where chaos is officially documented', dept:'Employee File: GUNDI-001', logo:'📋', sign:'Head of Human Drama Resources', signTitle:'HR DEPT · DRAMA CORP™', stamp:'OFFICIAL\nWARNING' },
+    'heartfelt but sarcastic appreciation letter': { org:'Department of Verified Truths', tagline:'Celebrating Excellence in Drama', dept:'Appreciation Division', logo:'💌', sign:'The Appreciation Committee', signTitle:'VERIFIED TRUTHS · DRAMA EXCELLENCE BOARD', stamp:'OFFICIALLY\nROASTED' },
+    'medical diagnosis report':              { org:'Drama Medical Institute',          tagline:'Diagnosing chaos since birth', dept:'Patient ID: GUNDI-RN-001', logo:'🩺', sign:'Dr. Anonymous, MD (Drama)', signTitle:'CHIEF DRAMA DIAGNOSTICIAN · DMI', stamp:'CLINICALLY\nCHAOTIC' },
+  };
+
+  // ── GENERATE ──
+  async function generateLetter() {
+    const name      = document.getElementById('nameInput').value.trim() || 'Pooja Rauniyar';
+    const relation  = document.getElementById('relationInput').value;
+    const intensity = document.getElementById('intensityInput').value;
+    const style     = document.getElementById('styleInput').value;
+    const tags      = getActiveTags();
+
+    // UI
+    document.getElementById('emptyState').classList.add('hidden');
+    document.getElementById('letterPaper').classList.add('hidden');
+    document.getElementById('actionBar').classList.remove('show');
+    document.getElementById('loadingState').classList.add('show');
+    document.getElementById('genBtn').disabled = true;
+    startLoadingMsgs();
+
+    const prompt = `You are the Chief Roast Officer at the "Department of Verified Truths, Drama Bureau". Write a funny, roast-style ${style} addressed to ${name}.
+
+Context:
+- The letter writer knows ${name} as their ${relation}
+- Roast intensity: ${intensity}
+- Known traits/crimes of ${name}: ${tags.length > 0 ? tags.join(', ') : 'general drama and chaos'}
+
+Rules:
+1. Write ONLY the letter body text (no salutation, no sign-off — those are handled separately)
+2. Use 3-4 short paragraphs
+3. Keep it funny, roast-style, but affectionate and wholesome — not mean or hurtful
+4. Reference the specific traits mentioned above as much as possible
+5. Use formal/official language that hilariously contrasts with the silly content
+6. Include at least one fake "official finding" or "documented incident"
+7. End with a funny formal conclusion appropriate to the letter style
+8. Do NOT include "Dear ...", salutation, or signature — just the body paragraphs
+9. Total length: 150-220 words
+10. No markdown, no bullet points — just plain paragraph text`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      const data = await res.json();
+      const text = data?.content?.[0]?.text?.trim() || '';
+
+      if (!text) throw new Error('empty response');
+
+      stopLoadingMsgs();
+      document.getElementById('loadingState').classList.remove('show');
+
+      // Populate letter
+      const meta = STYLE_META[style] || STYLE_META['heartfelt but sarcastic appreciation letter'];
+      const ref  = getRandRef();
+
+      document.getElementById('lhOrg').textContent      = meta.org;
+      document.getElementById('lhTagline').textContent  = meta.tagline;
+      document.getElementById('lhDept').textContent     = meta.dept;
+      document.querySelector('.lh-logo').textContent    = meta.logo;
+      document.getElementById('letterRef').textContent  = 'REF: ' + ref;
+      document.getElementById('letterDate').textContent = 'Date: ' + getTodayStr();
+      document.getElementById('letterSalutation').textContent = 'Dear ' + name + ',';
+      document.getElementById('signFrom').textContent   = meta.sign;
+      document.getElementById('signTitle').textContent  = meta.signTitle;
+
+      // Format paragraphs
+      const paras = text.split(/\n+/).filter(p => p.trim());
+      document.getElementById('letterContent').innerHTML =
+        paras.map(p => `<p>${p.trim()}</p>`).join('');
+
+      // Stamp text
+      const stampLines = meta.stamp.split('\n');
+      document.getElementById('stampText').innerHTML = stampLines.join('<br>');
+
+      // Animate stamp in fresh each time
+      const stamp = document.querySelector('.stamp');
+      stamp.style.animation = 'none';
+      void stamp.offsetWidth;
+      stamp.style.animation = 'stampIn 0.4s 0.8s cubic-bezier(.34,1.56,.64,1) forwards';
+      stamp.style.opacity = '0';
+
+      // Show
+      const paper = document.getElementById('letterPaper');
+      paper.classList.remove('hidden');
+      paper.style.animation = 'none';
+      void paper.offsetWidth;
+      paper.style.animation = 'paperReveal 0.6s cubic-bezier(.34,1.56,.64,1)';
+
+      document.getElementById('actionBar').classList.add('show');
+
+    } catch(e) {
+      stopLoadingMsgs();
+      document.getElementById('loadingState').classList.remove('show');
+      document.getElementById('emptyState').classList.remove('hidden');
+      showToast('⚠️ Something went wrong. Try again!');
+    }
+
+    document.getElementById('genBtn').disabled = false;
+  }
+
+  // ── COPY ──
+  function copyLetter() {
+    const name     = document.getElementById('nameInput').value.trim() || 'Pooja Rauniyar';
+    const salut    = document.getElementById('letterSalutation').textContent;
+    const body     = document.getElementById('letterContent').innerText;
+    const sign     = document.getElementById('signFrom').textContent;
+    const signT    = document.getElementById('signTitle').textContent;
+    const ref      = document.getElementById('letterRef').textContent;
+    const date     = document.getElementById('letterDate').textContent;
+    const org      = document.getElementById('lhOrg').textContent;
+
+    const full = `${org}\n${ref} | ${date}\n\n${salut}\n\n${body}\n\nYours officially,\n${sign}\n${signT}`;
+
+    navigator.clipboard.writeText(full).then(() => {
+      showToast('📋 Letter copied to clipboard!');
+    }).catch(() => showToast('❌ Could not copy'));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>
